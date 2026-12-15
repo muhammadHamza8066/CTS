@@ -513,6 +513,8 @@
       transition: opacity 0.25s var(--ease);
     }
     .demo__visual:hover .demo__play { opacity: 1; }
+    .demo[data-video=""] .demo__visual { cursor: default; }
+    .demo[data-video=""] .demo__play { display: none; }
     .demo__play-btn {
       width: 64px; height: 64px;
       border-radius: 50%;
@@ -1441,6 +1443,41 @@
         </div>
       </div>
 
+      <!-- To add the video: put the YouTube video ID inside data-video="" below. The thumbnail and play button then appear on their own. -->
+      <div class="demo reveal" id="ad-sales" data-video="">
+        <div class="demo__visual">
+          <div class="demo__placeholder"><span>Video coming soon</span></div>
+          <div class="demo__badge">New</div>
+          <div class="demo__play"><div class="demo__play-btn"></div></div>
+        </div>
+        <div class="demo__info">
+          <div class="demo__tag">AI Sales Role-Play</div>
+          <h3>Ad Sales Pitch</h3>
+          <p>
+            A sales rep pitches a streaming ad campaign to a skeptical media
+            buyer. The AI buyer raises real objections on price, measurement,
+            and brand safety, and only agrees when the rep asks good questions
+            and offers a clear next step.
+          </p>
+          <ul class="demo__features">
+            <li>Pre-call brief and in-call fact sheet</li>
+            <li>Live buyer mood that shifts with each answer</li>
+            <li>Instant warning on risky sales phrases</li>
+            <li>Scoring on discovery, value, and next steps</li>
+          </ul>
+          <div class="demo__stack">
+            <span>Unity WebGL</span><span>AI NPC</span><span>Groq LLM</span><span>Voice in and out</span><span>SCORM 1.2</span>
+          </div>
+          <div class="demo__actions">
+            <a class="demo__try" href="https://app.cloud.scorm.com/sc/InvitationConfirmEmail?publicInvitationId=17d5ed9b-b690-43a4-8403-d33d278ac3a0" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Try it live
+            </a>
+            <span class="demo__try-note">Opens in your browser. Allow the microphone to talk to the buyer, or type your replies. All companies and numbers are fictional.</span>
+          </div>
+        </div>
+      </div>
+
       <div class="demo reveal" data-video="d86J2otfOiM">
         <div class="demo__visual">
           <img class="demo__shot" src="https://img.youtube.com/vi/d86J2otfOiM/hqdefault.jpg" alt="Compliance Trainer SCORM module screenshot">
@@ -2003,6 +2040,15 @@
     var modalClose = document.getElementById('modalClose');
 
     document.querySelectorAll('.demo[data-video]').forEach(function(card) {
+      // swap the placeholder for the YouTube thumbnail once a video ID is set
+      var placeholder = card.querySelector('.demo__placeholder');
+      if (placeholder && card.getAttribute('data-video')) {
+        var shot = document.createElement('img');
+        shot.className = 'demo__shot';
+        shot.src = 'https://img.youtube.com/vi/' + card.getAttribute('data-video') + '/hqdefault.jpg';
+        shot.alt = card.querySelector('h3').textContent + ' video';
+        placeholder.replaceWith(shot);
+      }
       card.querySelector('.demo__visual').addEventListener('click', function() {
         var id = card.getAttribute('data-video');
         if (!id) return;
